@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 | About</title>
+    <!-- 공통 디자인 파일 style.css 연결 -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 스킬 바의 어두운 배경 컨테이너 */
+        .progress-container {
+            background-color: #1e1e1e;
+            height: 16px; /* 두께를 조금 더 키워 가시성을 높였습니다 */
+            border-radius: 8px;
+            overflow: hidden;
+            width: 100%;
+            margin-top: 0.8rem;
+        }
+        
+        /* 스킬 바 내부 채워지는 영역의 초기 상태 */
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background-color: #8a9a5b !important; /* 올리브 그린 포인트 컬러 강제 지정 */
+            border-radius: 8px;
+            transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1) !important; /* 부드러운 애니메이션 */
+        }
+
+        /* 버튼 클릭 후 활성화될 때 부여될 실제 목표 수치값들 */
+        .skill-active #bar1 { width: 95% !important; }
+        .skill-active #bar2 { width: 90% !important; }
+        .skill-active #bar3 { width: 80% !important; }
+    </style>
+</head>
+<body>
+
+    <!-- 인터랙티브 배경 오브젝트 -->
+    <div class="bg-container">
+        <div class="interactive-circle" id="bgCircle1"></div>
+        <div class="interactive-circle" id="bgCircle2"></div>
+    </div>
+
+    <!-- 네비게이션 바 -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Mirae.K</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="works.html">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- About 컨텐츠 영역 -->
+    <main class="about-container" style="padding: 10rem 2rem 5rem 2rem; max-width: 800px; margin: 0 auto; width: 100%;">
+        
+        <!-- 섹션 1: 스킬 게이지 바 -->
+        <section class="skills-section" id="skillsSection" style="margin-bottom: 6rem; text-align: center;">
+            <h2 style="font-size: 2rem; color: #ffffff; margin-bottom: 1rem;">보유 기술 (Skills)</h2>
+            <p style="color: #a0a0a0; margin-bottom: 2.5rem;">아래 버튼을 클릭하여 김미래의 핵심 역량을 확인해보세요.</p>
+            
+            <button id="checkSkillsBtn" style="background-color: transparent; border: 2px solid #8a9a5b; color: #8a9a5b; padding: 0.8rem 2.5rem; font-size: 1rem; font-weight: 600; border-radius: 30px; cursor: pointer; transition: all 0.3s ease; margin-bottom: 3.5rem;">
+                내 역량 확인하기
+            </button>
+
+            <!-- 스킬 바 리스트 -->
+            <div class="skills-wrapper" style="text-align: left; display: flex; flex-direction: column; gap: 2rem;">
+                
+                <!-- AI 활용 능력 -->
+                <div class="skill-item">
+                    <div style="display: flex; justify-content: space-between; font-weight: 500;">
+                        <span>AI 활용 능력 (Gemini / ChatGPT / Copilot)</span>[cite: 1]
+                        <span style="color: #8a9a5b; font-weight: 700;">95%</span>[cite: 1]
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar-fill" id="bar1"></div>
+                    </div>
+                </div>
+
+                <!-- Office 자동화 -->
+                <div class="skill-item">
+                    <div style="display: flex; justify-content: space-between; font-weight: 500;">
+                        <span>Office 자동화 (엑셀 / PPT)</span>[cite: 1]
+                        <span style="color: #8a9a5b; font-weight: 700;">90%</span>[cite: 1]
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar-fill" id="bar2"></div>
+                    </div>
+                </div>
+
+                <!-- 데이터 분석 -->
+                <div class="skill-item">
+                    <div style="display: flex; justify-content: space-between; font-weight: 500;">
+                        <span>데이터 분석 (Python / Tableau)</span>[cite: 1]
+                        <span style="color: #8a9a5b; font-weight: 700;">80%</span>[cite: 1]
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar-fill" id="bar3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 섹션 2: 경력 및 활동 로드맵 (타임라인) -->
+        <section class="roadmap-section">
+            <h2 style="font-size: 2rem; color: #ffffff; text-align: center; margin-bottom: 3.5rem;">경력 및 활동 로드맵</h2>
+            
+            <div class="timeline" style="position: relative; border-left: 2px solid #2a2a2a; margin-left: 20px; padding-left: 30px; display: flex; flex-direction: column; gap: 3.5rem;">
+                
+                <!-- 타임라인 1: OO 기업 AI 도입 인턴 -->
+                <div class="timeline-item" style="position: relative;">
+                    <div style="position: absolute; left: -36px; top: 6px; width: 12px; height: 12px; background-color: #8a9a5b; border-radius: 50%; box-shadow: 0 0 12px rgba(138, 154, 91, 0.8);"></div>
+                    <span style="font-size: 0.95rem; color: #8a9a5b; font-weight: 600; display: block; margin-bottom: 0.3rem;">2025.03 ~ 2026.02</span>[cite: 1]
+                    <h3 style="font-size: 1.25rem; color: #ffffff; margin-bottom: 0.5rem;">OO 기업 AI 도입 인턴 (워크플로우 자동화 기여)</h3>[cite: 1]
+                    <p style="color: #a0a0a0; font-size: 0.95rem; line-height: 1.6;">부서 내 반복 수작업 업무를 축소하기 위해 다양한 워크플로우를 자동화 프로세스로 변환하며 디지털 효율성에 기여했습니다.</p>
+                </div>
+
+                <!-- 타임라인 2: AX 공모전 최우수상 -->
+                <div class="timeline-item" style="position: relative;">
+                    <div style="position: absolute; left: -36px; top: 6px; width: 12px; height: 12px; background-color: #8a9a5b; border-radius: 50%; box-shadow: 0 0 12px rgba(138, 154, 91, 0.8);"></div>
+                    <span style="font-size: 0.95rem; color: #8a9a5b; font-weight: 600; display: block; margin-bottom: 0.3rem;">2024.08</span>[cite: 1]
+                    <h3 style="font-size: 1.25rem; color: #ffffff; margin-bottom: 0.5rem;">제1회 AX(AI 전환) 공모전 최우수상 수상</h3>[cite: 1]
+                    <p style="color: #a0a0a0; font-size: 0.95rem; line-height: 1.6;">생성형 AI 기술을 기업 실무 환경의 업무 최적화 모델에 결합하고 적용하는 아이디어를 설득력 있게 풀어내어 우수한 평가를 받았습니다.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 인터랙티브 스크립트 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            const btn = document.getElementById("checkSkillsBtn");
+            const skillsSection = document.getElementById("skillsSection");
+            
+            if (btn && skillsSection) {
+                btn.addEventListener("click", () => {
+                    // 버튼 스타일 비활성화 처리
+                    btn.style.backgroundColor = "#8a9a5b";
+                    btn.style.color = "#121212";
+                    btn.textContent = "역량 분석 완료";
+                    btn.style.cursor = "default";
+                    btn.disabled = true;
+
+                    // 전체 섹션에 active 클래스를 부여하여 CSS로 올리브색 바가 확실하게 늘어나도록 트리거
+                    skillsSection.classList.add("skill-active");
+                });
+            }
+
+            // 배경 마우스 인터랙션 효과
+            const circle1 = document.getElementById("bgCircle1");
+            const circle2 = document.getElementById("bgCircle2");
+
+            if (circle1 && circle2) {
+                window.addEventListener("mousemove", (e) => {
+                    const mouseX = e.clientX;
+                    const mouseY = e.clientY;
+
+                    circle1.style.transform = `translate(${mouseX * 0.03}px, ${mouseY * 0.03}px)`;
+                    circle2.style.transform = `translate(${mouseX * -0.02}px, ${mouseY * -0.02}px)`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

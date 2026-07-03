@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 | Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-container">
+        <div class="interactive-circle" id="bgCircle1"></div>
+        <div class="interactive-circle" id="bgCircle2"></div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Mirae.K</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="works.html">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <div class="hero-section">
+            
+            <div class="profile-image-container">
+                <img src="kim-mirae.png" alt="김미래 프로필 사진" class="profile-img">
+            </div>
+
+            <div class="hero-text-box">
+                <h1 class="typing-text" id="typingText"></h1>
+                <span class="cursor">|</span>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // DOM이 완전히 로드된 후 실행되도록 보장 (지연 및 씹힘 현상 방지)
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // [2. 타이핑 애니메이션 효과]
+            const text = "데이터로 읽고, AI로 실행하는 하이브리드 인재, 김미래입니다.";
+            const typingTextElement = document.getElementById("typingText");
+            let index = 0;
+
+            function type() {
+                if (typingTextElement && index < text.length) {
+                    typingTextElement.textContent += text.charAt(index);
+                    index++;
+                    setTimeout(type, 100); // 타이핑 속도 (100ms)
+                }
+            }
+            
+            // 타이핑 함수 실행
+            type();
+
+            // [3. 마우스 움직임에 반응하는 배경 효과]
+            const circle1 = document.getElementById("bgCircle1");
+            const circle2 = document.getElementById("bgCircle2");
+
+            if (circle1 && circle2) {
+                window.addEventListener("mousemove", (e) => {
+                    const mouseX = e.clientX;
+                    const mouseY = e.clientY;
+
+                    // 은은하게 따라오도록 좌표 계산
+                    circle1.style.transform = `translate(${mouseX * 0.03}px, ${mouseY * 0.03}px)`;
+                    circle2.style.transform = `translate(${mouseX * -0.02}px, ${mouseY * -0.02}px)`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
